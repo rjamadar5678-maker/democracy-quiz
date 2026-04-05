@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Democracy, Elections & Constitution — Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0d1b3e;
+    --navy-mid: #162850;
+    --gold: #c8973a;
+    --gold-light: #e8b96a;
+    --cream: #f5f0e8;
+    --parchment: #ede5d0;
+    --ink: #1a1208;
+    --ink-mid: #3d3220;
+    --correct: #2d6a4f;
+    --correct-bg: #d8f3dc;
+    --wrong: #9b2226;
+    --wrong-bg: #ffd7d7;
+    --shadow: 0 8px 40px rgba(13,27,62,0.18);
+  }
+
+  body {
+    font-family: 'Crimson Pro', Georgia, serif;
+    background: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Decorative background pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(200,151,58,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(200,151,58,0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8973a' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .card {
+    background: var(--cream);
+    border-radius: 4px;
+    width: 100%;
+    max-width: 760px;
+    box-shadow: var(--shadow), 0 0 0 1px rgba(200,151,58,0.3);
+    position: relative;
+    overflow: hidden;
+    animation: cardIn 0.6s cubic-bezier(0.23,1,0.32,1) both;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Gold border top */
+  .card::before {
+    content: '';
+    display: block;
+    height: 5px;
+    background: linear-gradient(90deg, var(--navy), var(--gold), var(--navy));
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; padding: 44px 48px 48px; }
+  .screen.active { display: block; }
+
+  /* ── INTRO ── */
+  .intro-emblem {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .intro-emblem svg {
+    width: 72px;
+    height: 72px;
+    filter: drop-shadow(0 2px 8px rgba(200,151,58,0.4));
+  }
+
+  .intro-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--navy);
+    text-align: center;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+  }
+
+  .intro-title span {
+    color: var(--gold);
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .divider-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .intro-subtitle {
+    font-size: 1.1rem;
+    color: var(--ink-mid);
+    text-align: center;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 1px;
+    background: rgba(200,151,58,0.2);
+    border: 1px solid rgba(200,151,58,0.25);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 36px;
+  }
+  .stat-box {
+    flex: 1;
+    background: var(--cream);
+    padding: 16px 12px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--navy);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-family: 'Libre Baskerville', serif;
+  }
+
+  .category-picker {
+    margin-bottom: 32px;
+  }
+  .category-picker label {
+    display: block;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .cat-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .cat-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 10px 14px;
+    border: 1.5px solid rgba(200,151,58,0.4);
+    background: transparent;
+    color: var(--ink-mid);
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .cat-btn:hover, .cat-btn.selected {
+    background: var(--navy);
+    color: var(--gold-light);
+    border-color: var(--navy);
+  }
+
+  .btn-start {
+    width: 100%;
+    padding: 18px;
+    background: var(--navy);
+    color: var(--gold-light);
+    border: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s;
+  }
+  .btn-start::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(200,151,58,0.15));
+  }
+  .btn-start:hover {
+    background: #1a2f5a;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px rgba(13,27,62,0.3);
+  }
+
+  /* ── QUIZ SCREEN ── */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .q-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .q-counter {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.72rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .q-category-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--gold-light);
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    font-family: 'Libre Baskerville', serif;
+  }
+
+  .timer-ring {
+    position: relative;
+    width: 56px;
+    height: 56px;
+  }
+  .timer-ring svg {
+    transform: rotate(-90deg);
+    width: 56px;
+    height: 56px;
+  }
+  .timer-ring circle {
+    fill: none;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+  }
+  .timer-ring .track { stroke: rgba(200,151,58,0.15); }
+  .timer-ring .progress { stroke: var(--gold); transition: stroke-dashoffset 1s linear, stroke 0.3s; }
+  .timer-ring .progress.urgent { stroke: #c1121f; }
+  .timer-num {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .timer-num.urgent { color: #c1121f; }
+
+  .progress-bar-wrap {
+    height: 4px;
+    background: rgba(200,151,58,0.15);
+    border-radius: 2px;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--navy), var(--gold));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.5;
+    margin-bottom: 28px;
+    min-height: 60px;
+  }
+
+  .options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border: 1.5px solid rgba(200,151,58,0.25);
+    background: #faf7f2;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.2s;
+    text-align: left;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.05rem;
+    color: var(--ink-mid);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: white;
+    transform: translateX(3px);
+    box-shadow: -3px 0 0 var(--gold);
+  }
+
+  .option-btn:disabled { cursor: default; }
+
+  .option-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    border: 1.5px solid rgba(200,151,58,0.4);
+    border-radius: 50%;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--gold);
+    transition: all 0.2s;
+  }
+
+  .option-btn.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct);
+    color: var(--correct);
+    transform: translateX(0);
+    box-shadow: none;
+  }
+  .option-btn.correct .option-label {
+    background: var(--correct);
+    border-color: var(--correct);
+    color: white;
+  }
+
+  .option-btn.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong);
+    color: var(--wrong);
+  }
+  .option-btn.wrong .option-label {
+    background: var(--wrong);
+    border-color: var(--wrong);
+    color: white;
+  }
+
+  .option-btn.revealed {
+    opacity: 0.5;
+  }
+
+  .quiz-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .score-pill {
+    background: var(--navy);
+    color: var(--gold-light);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.82rem;
+    letter-spacing: 1px;
+  }
+
+  .btn-next {
+    padding: 12px 32px;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(4px);
+  }
+  .btn-next.visible {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0);
+  }
+  .btn-next:hover { background: var(--gold-light); }
+
+  /* ── RESULT SCREEN ── */
+  .result-header {
+    text-align: center;
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid rgba(200,151,58,0.25);
+  }
+
+  .result-grade {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .result-label {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .result-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 12px 0 4px;
+  }
+
+  .result-msg {
+    color: var(--ink-mid);
+    font-size: 1.05rem;
+    font-style: italic;
+  }
+
+  .result-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(200,151,58,0.2);
+    border: 1px solid rgba(200,151,58,0.2);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+
+  .r-stat {
+    background: var(--cream);
+    padding: 18px 14px;
+    text-align: center;
+  }
+  .r-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    display: block;
+  }
+  .r-stat .num.green { color: var(--correct); }
+  .r-stat .num.red { color: var(--wrong); }
+  .r-stat .num.navy { color: var(--navy); }
+  .r-stat .lbl {
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-family: 'Libre Baskerville', serif;
+  }
+
+  .result-btns {
+    display: flex;
+    gap: 12px;
+  }
+  .btn-restart {
+    flex: 1;
+    padding: 15px;
+    background: var(--navy);
+    color: var(--gold-light);
+    border: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .btn-restart:hover { background: #1a2f5a; }
+
+  .btn-review {
+    padding: 15px 24px;
+    background: transparent;
+    color: var(--navy);
+    border: 1.5px solid rgba(13,27,62,0.3);
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .btn-review:hover { border-color: var(--navy); background: rgba(13,27,62,0.05); }
+
+  /* ── REVIEW SCREEN ── */
+  .review-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.82rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 24px;
+  }
+  .review-back:hover { color: var(--navy); }
+
+  .review-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 24px;
+  }
+
+  .review-item {
+    background: #faf7f2;
+    border: 1px solid rgba(200,151,58,0.2);
+    border-left: 4px solid transparent;
+    border-radius: 3px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .review-item.correct-item { border-left-color: var(--correct); }
+  .review-item.wrong-item { border-left-color: var(--wrong); }
+
+  .review-q {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .review-q-num {
+    color: var(--gold);
+    margin-right: 6px;
+  }
+
+  .review-answers {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 0.92rem;
+  }
+  .review-your { color: var(--wrong); }
+  .review-your.correct-ans { color: var(--correct); }
+  .review-correct-ans { color: var(--correct); font-weight: 600; }
+
+  .skipped-tag {
+    display: inline-block;
+    background: #f0e6d0;
+    color: #8b6914;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    letter-spacing: 1px;
+    font-family: 'Libre Baskerville', serif;
+    text-transform: uppercase;
+  }
+
+  /* Feedback flash */
+  @keyframes correctFlash {
+    0% { background: var(--cream); }
+    30% { background: #d8f3dc; }
+    100% { background: var(--cream); }
+  }
+  @keyframes wrongFlash {
+    0% { background: var(--cream); }
+    30% { background: #ffd7d7; }
+    100% { background: var(--cream); }
+  }
+  .card.flash-correct { animation: correctFlash 0.5s ease; }
+  .card.flash-wrong { animation: wrongFlash 0.5s ease; }
+
+  @media (max-width: 580px) {
+    .screen { padding: 28px 22px 32px; }
+    .intro-title { font-size: 1.8rem; }
+    .question-text { font-size: 1.15rem; }
+    .result-stats { grid-template-columns: 1fr; }
+    .result-grade { font-size: 3.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+
+  <!-- ── INTRO SCREEN ── -->
+  <div class="screen active" id="screen-intro">
+    <div class="intro-emblem">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="48" fill="#0d1b3e" stroke="#c8973a" stroke-width="2"/>
+        <polygon points="50,18 56,38 76,38 60,50 66,70 50,58 34,70 40,50 24,38 44,38" fill="#c8973a"/>
+        <text x="50" y="92" text-anchor="middle" font-family="serif" font-size="9" fill="#c8973a" letter-spacing="2">INDIA</text>
+      </svg>
+    </div>
+
+    <h1 class="intro-title">Democracy, Elections<br>&amp; <span>Constitution</span></h1>
+
+    <div class="divider"><span class="divider-text">Question Bank Quiz</span></div>
+
+    <p class="intro-subtitle">
+      Willingdon College, Sangli &nbsp;·&nbsp; Deccan Education Society, Pune<br>
+      Test your knowledge of India's democratic framework
+    </p>
+
+    <div class="stats-row">
+      <div class="stat-box"><span class="stat-num" id="total-q-count">100</span><span class="stat-label">Questions</span></div>
+      <div class="stat-box"><span class="stat-num">30s</span><span class="stat-label">Per Question</span></div>
+      <div class="stat-box"><span class="stat-num">3</span><span class="stat-label">Categories</span></div>
+    </div>
+
+    <div class="category-picker">
+      <label>Select Category</label>
+      <div class="cat-btns">
+        <button class="cat-btn selected" data-cat="all">All Questions</button>
+        <button class="cat-btn" data-cat="constitution">Constitution</button>
+        <button class="cat-btn" data-cat="democracy">Democracy</button>
+        <button class="cat-btn" data-cat="elections">Elections</button>
+      </div>
+    </div>
+
+    <button class="btn-start" id="btn-start">▶ &nbsp; Begin the Quiz</button>
+  </div>
+
+  <!-- ── QUIZ SCREEN ── -->
+  <div class="screen" id="screen-quiz">
+    <div class="quiz-header">
+      <div class="q-meta">
+        <span class="q-counter" id="q-counter">Question 1 of 100</span>
+        <span class="q-category-badge" id="q-cat-badge">Constitution</span>
+      </div>
+      <div class="timer-ring">
+        <svg viewBox="0 0 56 56">
+          <circle class="track" cx="28" cy="28" r="24"/>
+          <circle class="progress" id="timer-circle" cx="28" cy="28" r="24"
+            stroke-dasharray="150.8" stroke-dashoffset="0"/>
+        </svg>
+        <div class="timer-num" id="timer-num">30</div>
+      </div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="prog-fill" style="width:0%"></div>
+    </div>
+
+    <div class="question-text" id="question-text">Loading…</div>
+
+    <div class="options-grid" id="options-grid"></div>
+
+    <div class="quiz-footer">
+      <div class="score-pill" id="score-pill">Score: 0</div>
+      <button class="btn-next" id="btn-next">Next →</button>
+    </div>
+  </div>
+
+  <!-- ── RESULT SCREEN ── -->
+  <div class="screen" id="screen-result">
+    <div class="result-header">
+      <div class="result-grade" id="result-grade">A</div>
+      <div class="result-label">Your Grade</div>
+      <div class="result-title" id="result-title">Excellent!</div>
+      <div class="result-msg" id="result-msg">Outstanding performance on the Constitution quiz.</div>
+    </div>
+
+    <div class="result-stats">
+      <div class="r-stat">
+        <span class="num green" id="res-correct">0</span>
+        <span class="lbl">Correct</span>
+      </div>
+      <div class="r-stat">
+        <span class="num red" id="res-wrong">0</span>
+        <span class="lbl">Incorrect</span>
+      </div>
+      <div class="r-stat">
+        <span class="num navy" id="res-pct">0%</span>
+        <span class="lbl">Score</span>
+      </div>
+    </div>
+
+    <div class="result-btns">
+      <button class="btn-restart" id="btn-restart">↩ &nbsp; Try Again</button>
+      <button class="btn-review" id="btn-review">Review Answers</button>
+    </div>
+  </div>
+
+  <!-- ── REVIEW SCREEN ── -->
+  <div class="screen" id="screen-review">
+    <button class="review-back" id="btn-back">← Back to Results</button>
+    <div class="review-title">Answer Review</div>
+    <div id="review-list"></div>
+  </div>
+
+</div>
+
+<script>
+const ALL_QUESTIONS = [
+  // ── CONSTITUTION ──
+  { cat: 'constitution', q: 'When did the Constitution of India come into force?', opts: ['15 August 1947','26 January 1950','2 October 1948','26 November 1949'], ans: 1 },
+  { cat: 'constitution', q: 'Who is known as the "Father of the Indian Constitution"?', opts: ['Mahatma Gandhi','Jawaharlal Nehru','Dr. B. R. Ambedkar','Sardar Patel'], ans: 2 },
+  { cat: 'constitution', q: 'The Constitution of India was adopted on:', opts: ['26 January 1950','15 August 1947','26 November 1949','1 January 1950'], ans: 2 },
+  { cat: 'constitution', q: 'How many Fundamental Rights were there originally in the Constitution?', opts: ['5','6','7','8'], ans: 2 },
+  { cat: 'constitution', q: 'Which part of the Constitution deals with Fundamental Rights?', opts: ['Part II','Part III','Part IV','Part V'], ans: 1 },
+  { cat: 'constitution', q: 'Which Article guarantees Right to Equality?', opts: ['Article 14','Article 19','Article 21','Article 32'], ans: 0 },
+  { cat: 'constitution', q: 'The Right to Freedom is covered under which Articles?', opts: ['12–18','19–22','23–24','25–28'], ans: 1 },
+  { cat: 'constitution', q: 'Who can amend the Constitution of India?', opts: ['President','Parliament','Supreme Court','Prime Minister'], ans: 1 },
+  { cat: 'constitution', q: 'The Preamble declares India as a:', opts: ['Monarchy','Dictatorship','Sovereign Socialist Secular Democratic Republic','Federation only'], ans: 2 },
+  { cat: 'constitution', q: 'The Directive Principles of State Policy are mentioned in:', opts: ['Part II','Part III','Part IV','Part V'], ans: 2 },
+  { cat: 'constitution', q: 'Which Article is known as the "Heart and Soul" of the Constitution?', opts: ['Article 14','Article 19','Article 21','Article 32'], ans: 3 },
+  { cat: 'constitution', q: 'How many Schedules are there in the Indian Constitution (presently)?', opts: ['10','12','14','8'], ans: 1 },
+  { cat: 'constitution', q: 'The Fundamental Duties were added by which Amendment?', opts: ['42nd Amendment','44th Amendment','52nd Amendment','61st Amendment'], ans: 0 },
+  { cat: 'constitution', q: 'The President of India is elected by:', opts: ['People directly','Parliament only','Electoral College','Supreme Court'], ans: 2 },
+  { cat: 'constitution', q: 'The term of the President of India is:', opts: ['4 years','5 years','6 years','Lifetime'], ans: 1 },
+  { cat: 'constitution', q: 'Who appoints the Prime Minister of India?', opts: ['Chief Justice','President','Parliament','People'], ans: 1 },
+  { cat: 'constitution', q: 'The Supreme Court of India is located in:', opts: ['Mumbai','Kolkata','New Delhi','Chennai'], ans: 2 },
+  { cat: 'constitution', q: 'The concept of Fundamental Rights is borrowed from:', opts: ['UK','USA','Canada','Australia'], ans: 1 },
+  { cat: 'constitution', q: 'Which Article deals with Right to Life?', opts: ['Article 14','Article 19','Article 21','Article 25'], ans: 2 },
+  { cat: 'constitution', q: 'The Vice-President is the ex-officio Chairman of:', opts: ['Lok Sabha','Rajya Sabha','Supreme Court','Cabinet'], ans: 1 },
+  { cat: 'constitution', q: 'The Constitution of India is the longest written Constitution in the world.', opts: ['True','False','Partly true','Not sure'], ans: 0 },
+  { cat: 'constitution', q: 'Which body drafted the Constitution of India?', opts: ['Parliament','Constituent Assembly','Supreme Court','Cabinet'], ans: 1 },
+  { cat: 'constitution', q: 'Who was the Chairman of the Drafting Committee?', opts: ['Jawaharlal Nehru','Rajendra Prasad','B. R. Ambedkar','Sardar Patel'], ans: 2 },
+  { cat: 'constitution', q: 'The idea of the Preamble was borrowed from:', opts: ['USA','UK','France','Canada'], ans: 0 },
+  { cat: 'constitution', q: 'How many members were originally in the Constituent Assembly?', opts: ['299','389','350','250'], ans: 1 },
+  { cat: 'constitution', q: 'Which feature is borrowed from the British Constitution?', opts: ['Fundamental Rights','Judicial Review','Parliamentary System','Federal System'], ans: 2 },
+  { cat: 'constitution', q: 'The Constitution of India describes India as:', opts: ['Confederation','Unitary State','Union of States','Federation only'], ans: 2 },
+  { cat: 'constitution', q: 'The President of India is the:', opts: ['Head of Government','Head of State','Chief Justice','Legislature head'], ans: 1 },
+  { cat: 'constitution', q: 'Which part of the Constitution deals with Citizenship?', opts: ['Part I','Part II','Part III','Part IV'], ans: 1 },
+  { cat: 'constitution', q: 'The Right against Exploitation is under:', opts: ['Articles 19–22','Articles 23–24','Articles 25–28','Articles 29–30'], ans: 1 },
+  { cat: 'constitution', q: 'Freedom of Religion is guaranteed under:', opts: ['Articles 14–18','Articles 19–22','Articles 25–28','Articles 29–30'], ans: 2 },
+  { cat: 'constitution', q: 'Cultural and Educational Rights are in:', opts: ['Articles 19–22','Articles 23–24','Articles 25–28','Articles 29–30'], ans: 3 },
+  { cat: 'constitution', q: 'Which Article abolishes Untouchability?', opts: ['Article 15','Article 16','Article 17','Article 18'], ans: 2 },
+  { cat: 'constitution', q: 'Which Article provides freedom of speech and expression?', opts: ['Article 18','Article 19','Article 20','Article 21'], ans: 1 },
+  { cat: 'constitution', q: 'The Right to Constitutional Remedies can be enforced by:', opts: ['Parliament','President','Supreme Court','Governor'], ans: 2 },
+  { cat: 'constitution', q: 'Which type of Constitution does India have?', opts: ['Unwritten','Rigid','Flexible and Rigid','Temporary'], ans: 2 },
+  { cat: 'constitution', q: 'The Vice-President of India is elected by:', opts: ['People','Lok Sabha','Members of Parliament','State Assemblies'], ans: 2 },
+  { cat: 'constitution', q: 'The Attorney General of India is appointed by:', opts: ['Prime Minister','President','Parliament','Chief Justice'], ans: 1 },
+  { cat: 'constitution', q: 'Which Article deals with Emergency provisions?', opts: ['Article 280','Article 300','Article 352','Article 370'], ans: 2 },
+  { cat: 'constitution', q: 'The Finance Commission is mentioned in:', opts: ['Article 280','Article 324','Article 356','Article 368'], ans: 0 },
+  { cat: 'constitution', q: 'Which Article deals with amendment of the Constitution?', opts: ['Article 324','Article 356','Article 368','Article 370'], ans: 2 },
+  { cat: 'constitution', q: 'The Governor of a State is appointed by:', opts: ['Chief Minister','President','Prime Minister','Parliament'], ans: 1 },
+  { cat: 'constitution', q: 'The Chief Justice of India is appointed by:', opts: ['Prime Minister','President','Parliament','Law Minister'], ans: 1 },
+  { cat: 'constitution', q: 'The concept of Single Citizenship is borrowed from:', opts: ['USA','UK','Canada','Australia'], ans: 1 },
+  { cat: 'constitution', q: 'Which Schedule deals with Panchayati Raj?', opts: ['7th Schedule','8th Schedule','10th Schedule','11th Schedule'], ans: 3 },
+  { cat: 'constitution', q: 'Anti-defection law is included in:', opts: ['8th Schedule','9th Schedule','10th Schedule','11th Schedule'], ans: 2 },
+  { cat: 'constitution', q: 'Which Article of the Indian Constitution provides for Universal Adult Franchise?', opts: ['Article 326','Article 324','Article 356','Article 370'], ans: 0 },
+  { cat: 'constitution', q: 'The concept of "Secularism" in the Indian Constitution means:', opts: ['Equal respect for all religions','Preference to majority religion','Ban on religious practices','Government control over all religious places'], ans: 0 },
+  { cat: 'constitution', q: 'The concept of Fundamental Duties was borrowed from:', opts: ['USA','USSR','UK','France'], ans: 1 },
+  { cat: 'constitution', q: 'The framing of the Constitution took how many total days (sessions)?', opts: ['114 days','166 days','250 days','300 days'], ans: 0 },
+  { cat: 'constitution', q: 'Which Act is called the "Mini Constitution" of India?', opts: ['Government of India Act, 1919','42nd Amendment, 1976','73rd Amendment, 1992','44th Amendment, 1978'], ans: 1 },
+  { cat: 'constitution', q: 'Who can remove the Vice-President from office?', opts: ['President','Parliament','Supreme Court','Prime Minister'], ans: 1 },
+  { cat: 'constitution', q: 'Who was the first President of the Constituent Assembly?', opts: ['Dr. Rajendra Prasad','B. R. Ambedkar','Jawaharlal Nehru','C. Rajagopalachari'], ans: 0 },
+  { cat: 'constitution', q: 'The term "Republic" in the Indian context means:', opts: ['Head of State is elected','Head of State is hereditary','Rule by military','Single-party rule'], ans: 0 },
+  { cat: 'constitution', q: 'The High Court of a state is headed by:', opts: ['Chief Minister','Chief Justice','Governor','Speaker'], ans: 1 },
+  { cat: 'constitution', q: 'The Supreme Court of India has how many judges (including CJI) at present?', opts: ['30','34','35','25'], ans: 1 },
+  { cat: 'constitution', q: 'In India, "Anti-Defection Law" is applicable to:', opts: ['Only Lok Sabha MPs','MPs and MLAs','Only Rajya Sabha MPs','Panchayat Members'], ans: 1 },
+  { cat: 'constitution', q: 'Who can dissolve the State Legislative Assembly?', opts: ['Governor','Chief Minister','Prime Minister','State Election Commission'], ans: 0 },
+  { cat: 'constitution', q: 'The Planning Commission was replaced by:', opts: ['NITI Aayog','Finance Commission','Economic Advisory Council','GST Council'], ans: 0 },
+
+  // ── DEMOCRACY ──
+  { cat: 'democracy', q: 'Democracy is based on which fundamental principle?', opts: ['Rule of military','Rule of law','Rule of monarch','Rule of religion'], ans: 1 },
+  { cat: 'democracy', q: 'The term "democracy" originates from which language?', opts: ['Latin','Greek','French','English'], ans: 1 },
+  { cat: 'democracy', q: '"Demos" in democracy means:', opts: ['Government','Law','People','Nation'], ans: 2 },
+  { cat: 'democracy', q: 'In a democracy, the ultimate power rests with:', opts: ['Parliament','Prime Minister','People','President'], ans: 2 },
+  { cat: 'democracy', q: 'India follows which type of democracy?', opts: ['Direct','Representative','Presidential','Dictatorship'], ans: 1 },
+  { cat: 'democracy', q: 'The term "Democratic" in the Preamble indicates:', opts: ['People elect their own government','Rule by military','Rule by a king','Rule by judges'], ans: 0 },
+  { cat: 'democracy', q: 'The idea of Universal Adult Franchise in India means:', opts: ['Only men can vote','All adult citizens have the right to vote','Only women can vote','Only literate people can vote'], ans: 1 },
+  { cat: 'democracy', q: 'Right to vote in India is a:', opts: ['Fundamental Right','Legal Right','Directive Principle','Constitutional Duty'], ans: 1 },
+  { cat: 'democracy', q: 'Which Fundamental Right ensures equal access to public places?', opts: ['Right to Freedom','Right to Equality','Right to Education','Right to Religion'], ans: 1 },
+  { cat: 'democracy', q: 'The secret ballot system ensures:', opts: ['Public voting','Fair counting','Voter privacy','Faster results'], ans: 2 },
+  { cat: 'democracy', q: 'India is a:', opts: ['Federal Republic','Monarchy','Confederation','Presidential Republic'], ans: 0 },
+  { cat: 'democracy', q: 'In which year did India become a Sovereign, Socialist, Secular, Democratic Republic?', opts: ['1947','1950','1952','1976'], ans: 1 },
+  { cat: 'democracy', q: 'The idea of "Satyagraha" was popularised in India by:', opts: ['B. R. Ambedkar','Mahatma Gandhi','Sardar Patel','Jawaharlal Nehru'], ans: 1 },
+  { cat: 'democracy', q: 'In India, "Midnight Freedom" refers to:', opts: ['Emergency of 1975','Independence on 15 August 1947','Passing of the Constitution','Abolition of Princely States'], ans: 1 },
+  { cat: 'democracy', q: 'What is the biggest challenge to Democracy?', opts: ['Higher education system','Strengthening of Democracy','Food arrangement','None of the above'], ans: 1 },
+  { cat: 'democracy', q: 'Democracy improves the quality of all the following EXCEPT:', opts: ['Livelihood expectation','Decision-making','Desires and expectations','Teaching and learning'], ans: 2 },
+  { cat: 'democracy', q: 'While discussing Democracy in class, you should represent it as:', opts: ['A changing and evolving idea','An ideal form of government','A fixed idea or system','A right everyone is born with'], ans: 0 },
+  { cat: 'democracy', q: 'Right to Information Act (RTI) came into force in:', opts: ['2005','2002','2008','2010'], ans: 0 },
+  { cat: 'democracy', q: 'The minimum number of times Parliament must meet in a year is:', opts: ['Once','Twice','Thrice','Four times'], ans: 2 },
+  { cat: 'democracy', q: 'Which country\'s Constitution influenced India\'s Parliamentary system?', opts: ['USA','UK','Canada','France'], ans: 1 },
+
+  // ── ELECTIONS ──
+  { cat: 'elections', q: 'Which election determines the Prime Minister of India?', opts: ['Presidential election','Lok Sabha election','Rajya Sabha election','State Assembly election'], ans: 1 },
+  { cat: 'elections', q: 'The Election Commission of India is established under:', opts: ['Article 280','Article 324','Article 356','Article 370'], ans: 1 },
+  { cat: 'elections', q: 'The tenure of Lok Sabha is normally:', opts: ['4 years','6 years','5 years','3 years'], ans: 2 },
+  { cat: 'elections', q: 'Mid-term elections occur when:', opts: ['President resigns','Lok Sabha is dissolved early','Supreme Court orders','Budget fails'], ans: 1 },
+  { cat: 'elections', q: 'The Model Code of Conduct is applied during:', opts: ['Budget session','Emergency','Elections','Parliament session'], ans: 2 },
+  { cat: 'elections', q: 'Which system is used in Indian elections?', opts: ['Proportional representation','First-past-the-post','Two-party system','Dictatorship'], ans: 1 },
+  { cat: 'elections', q: 'NOTA stands for:', opts: ['None of the Above','National option for all','New option to all','None of the alternatives'], ans: 0 },
+  { cat: 'elections', q: 'The voter list is also known as:', opts: ['Ballot paper','Electoral roll','Constituency list','Poll register'], ans: 1 },
+  { cat: 'elections', q: 'A constituency is:', opts: ['A political party','An election area','A government office','A court'], ans: 1 },
+  { cat: 'elections', q: 'Which of the following is essential for free elections?', opts: ['Use of force','Rigging','Independent authority','One-party rule'], ans: 2 },
+  { cat: 'elections', q: 'Election symbols are important because:', opts: ['They decorate ballots','They help illiterate voters','They reduce cost','They increase votes'], ans: 1 },
+  { cat: 'elections', q: 'The term "franchise" means:', opts: ['Election result','Right to vote','Political party','Campaign'], ans: 1 },
+  { cat: 'elections', q: 'Coalition government is formed when:', opts: ['One party wins majority','No party gets clear majority','President rules','Judiciary intervenes'], ans: 1 },
+  { cat: 'elections', q: 'Which level of government conducts Panchayat elections?', opts: ['Central Government','State Government','Election Commission of India','Supreme Court'], ans: 1 },
+  { cat: 'elections', q: 'Electronic Voting Machines (EVMs) are used for:', opts: ['Counting votes only','Casting votes','Storing voter data','Campaigning'], ans: 1 },
+  { cat: 'elections', q: 'The main purpose of elections in democracy is to:', opts: ['Appoint judges','Form government','Make laws','Control media'], ans: 1 },
+  { cat: 'elections', q: 'What is the minimum age to contest Lok Sabha elections in India?', opts: ['18 years','21 years','25 years','30 years'], ans: 2 },
+  { cat: 'elections', q: 'The Election Commission of India is a:', opts: ['Statutory Body','Constitutional Body','Executive Body','Judicial Body'], ans: 1 },
+  { cat: 'elections', q: 'The Rajya Sabha is also called:', opts: ['House of the People','Council of States','Upper House of Judiciary','Legislative Assembly'], ans: 1 },
+  { cat: 'elections', q: 'Minimum age to contest in the Rajya Sabha elections:', opts: ['21 years','25 years','30 years','35 years'], ans: 2 },
+  { cat: 'elections', q: 'Lok Sabha elections are held every:', opts: ['4 years','5 years','6 years','7 years'], ans: 1 },
+  { cat: 'elections', q: 'Voting age in India was lowered from 21 to 18 years by:', opts: ['42nd Amendment','44th Amendment','61st Amendment','73rd Amendment'], ans: 2 },
+  { cat: 'elections', q: 'The Model Code of Conduct is enforced by:', opts: ['President','Election Commission','Prime Minister','Home Ministry'], ans: 1 },
+  { cat: 'elections', q: 'By giving the right to vote, the Constitution of India establishes:', opts: ['Only Social Democracy','Only Political Democracy','Both Social and Political Democracy','Neither Social nor Political Democracy'], ans: 1 },
+];
+
+// ── STATE ──
+let questions = [];
+let current = 0;
+let score = 0;
+let userAnswers = [];
+let timerInterval = null;
+let timeLeft = 30;
+let answered = false;
+let selectedCat = 'all';
+
+// ── INIT ──
+const catBtns = document.querySelectorAll('.cat-btn');
+catBtns.forEach(b => {
+  b.addEventListener('click', () => {
+    catBtns.forEach(x => x.classList.remove('selected'));
+    b.classList.add('selected');
+    selectedCat = b.dataset.cat;
+    updateTotalCount();
+  });
+});
+
+function updateTotalCount() {
+  const filtered = selectedCat === 'all' ? ALL_QUESTIONS : ALL_QUESTIONS.filter(q => q.cat === selectedCat);
+  document.getElementById('total-q-count').textContent = filtered.length;
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+document.getElementById('btn-start').addEventListener('click', startQuiz);
+document.getElementById('btn-next').addEventListener('click', nextQuestion);
+document.getElementById('btn-restart').addEventListener('click', () => show('intro'));
+document.getElementById('btn-review').addEventListener('click', showReview);
+document.getElementById('btn-back').addEventListener('click', () => show('result'));
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+}
+
+function startQuiz() {
+  const pool = selectedCat === 'all' ? ALL_QUESTIONS : ALL_QUESTIONS.filter(q => q.cat === selectedCat);
+  questions = shuffle(pool);
+  current = 0;
+  score = 0;
+  userAnswers = [];
+  show('quiz');
+  renderQuestion();
+}
+
+const CIRCUMFERENCE = 2 * Math.PI * 24; // r=24 → 150.8
+
+function renderQuestion() {
+  const q = questions[current];
+  answered = false;
+  timeLeft = 30;
+
+  document.getElementById('q-counter').textContent = `Question ${current + 1} of ${questions.length}`;
+  document.getElementById('q-cat-badge').textContent = q.cat.charAt(0).toUpperCase() + q.cat.slice(1);
+  document.getElementById('question-text').textContent = q.q;
+  document.getElementById('score-pill').textContent = `Score: ${score}`;
+  document.getElementById('prog-fill').style.width = (current / questions.length * 100) + '%';
+
+  const labels = ['A', 'B', 'C', 'D'];
+  const grid = document.getElementById('options-grid');
+  grid.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="option-label">${labels[i]}</span><span>${opt}</span>`;
+    btn.addEventListener('click', () => selectAnswer(i));
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('btn-next').classList.remove('visible');
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  const circle = document.getElementById('timer-circle');
+  const numEl = document.getElementById('timer-num');
+
+  function tick() {
+    circle.style.strokeDashoffset = CIRCUMFERENCE * (1 - timeLeft / 30);
+    numEl.textContent = timeLeft;
+    if (timeLeft <= 8) {
+      circle.classList.add('urgent');
+      numEl.classList.add('urgent');
+    } else {
+      circle.classList.remove('urgent');
+      numEl.classList.remove('urgent');
+    }
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      if (!answered) timeUp();
+    } else {
+      timeLeft--;
+    }
+  }
+  tick();
+  timerInterval = setInterval(tick, 1000);
+}
+
+function timeUp() {
+  answered = true;
+  userAnswers.push({ q: current, chosen: -1, correct: questions[current].ans });
+  revealAnswer(-1);
+  document.getElementById('btn-next').classList.add('visible');
+}
+
+function selectAnswer(i) {
+  if (answered) return;
+  answered = true;
+  clearInterval(timerInterval);
+  const correct = questions[current].ans;
+  userAnswers.push({ q: current, chosen: i, correct });
+  if (i === correct) score++;
+  revealAnswer(i);
+  document.getElementById('btn-next').classList.add('visible');
+  document.getElementById('score-pill').textContent = `Score: ${score}`;
+
+  const card = document.getElementById('card');
+  card.classList.remove('flash-correct', 'flash-wrong');
+  void card.offsetWidth;
+  card.classList.add(i === correct ? 'flash-correct' : 'flash-wrong');
+}
+
+function revealAnswer(chosen) {
+  const correct = questions[current].ans;
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === correct) btn.classList.add('correct');
+    else if (i === chosen && i !== correct) btn.classList.add('wrong');
+    else btn.classList.add('revealed');
+  });
+}
+
+function nextQuestion() {
+  current++;
+  if (current >= questions.length) {
+    showResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResult() {
+  clearInterval(timerInterval);
+  const total = questions.length;
+  const wrong = total - score;
+  const pct = Math.round(score / total * 100);
+  let grade, title, msg;
+
+  if (pct >= 90) { grade = 'O'; title = 'Outstanding!'; msg = 'Exceptional mastery of Democracy, Elections & Constitution.'; }
+  else if (pct >= 80) { grade = 'A'; title = 'Excellent!'; msg = 'A thorough understanding of India\'s democratic framework.'; }
+  else if (pct >= 70) { grade = 'B'; title = 'Very Good!'; msg = 'Strong knowledge with a few areas to revisit.'; }
+  else if (pct >= 60) { grade = 'C'; title = 'Good Effort!'; msg = 'A solid attempt — review the marked questions to improve.'; }
+  else if (pct >= 50) { grade = 'D'; title = 'Keep Studying!'; msg = 'Brush up on the topics and try again for a better score.'; }
+  else { grade = 'F'; title = 'Needs Improvement'; msg = 'Don\'t be discouraged — review the material and try once more.'; }
+
+  document.getElementById('result-grade').textContent = grade;
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-msg').textContent = msg;
+  document.getElementById('res-correct').textContent = score;
+  document.getElementById('res-wrong').textContent = wrong;
+  document.getElementById('res-pct').textContent = pct + '%';
+  show('result');
+}
+
+function showReview() {
+  const list = document.getElementById('review-list');
+  list.innerHTML = '';
+  userAnswers.forEach((ua, idx) => {
+    const qObj = questions[ua.q];
+    const labels = ['A','B','C','D'];
+    const isCorrect = ua.chosen === ua.correct;
+    const skipped = ua.chosen === -1;
+
+    const item = document.createElement('div');
+    item.className = 'review-item ' + (isCorrect ? 'correct-item' : 'wrong-item');
+
+    let answersHtml = '';
+    if (skipped) {
+      answersHtml = `<span class="skipped-tag">Time Up</span> <span class="review-correct-ans">✓ Correct: ${labels[ua.correct]}) ${qObj.opts[ua.correct]}</span>`;
+    } else if (isCorrect) {
+      answersHtml = `<span class="review-your correct-ans">✓ Your answer: ${labels[ua.chosen]}) ${qObj.opts[ua.chosen]}</span>`;
+    } else {
+      answersHtml = `<span class="review-your">✗ Your answer: ${labels[ua.chosen]}) ${qObj.opts[ua.chosen]}</span>
+        <span class="review-correct-ans">✓ Correct: ${labels[ua.correct]}) ${qObj.opts[ua.correct]}</span>`;
+    }
+
+    item.innerHTML = `
+      <div class="review-q"><span class="review-q-num">Q${idx + 1}.</span>${qObj.q}</div>
+      <div class="review-answers">${answersHtml}</div>`;
+    list.appendChild(item);
+  });
+  show('review');
+}
+
+// Init count
+updateTotalCount();
+</script>
+</body>
+</html>
